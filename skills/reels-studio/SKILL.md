@@ -1,0 +1,43 @@
+---
+name: reels-studio
+description: End-to-end vertical tech reel editing pipeline using FFmpeg, WhisperX, and HyperFrames (scaffolding, scripting + storyboards, word-edge jump cuts, silence audits, 4 visual formats: whiteboard/splitcard/cutout/editorial, snapshot inspection, and -14 LUFS loudness mixing). Use when creating, scripting, cutting, or rendering short-form vertical videos inside a Reel Kit workspace.
+---
+
+# Reels Studio
+
+Run an end-to-end vertical video pipeline (1080x1920) directly from your coding agent without manual timeline editing.
+
+## 1. Check workspace context first
+
+Read these files in the Reel Kit workspace before touching footage:
+1. `NOTES.md` (creator hard rules, overrides everything else)
+2. `formats/README.md` (choose `whiteboard`, `splitcard`, `cutout`, or `editorial`)
+3. `broll/library/catalog.json` (reuse existing labelled B-roll first)
+
+Verify dependencies with:
+```bash
+.venv/bin/python tools/setup.py --check
+```
+
+## 2. Run the 5-stage pipeline in order
+
+1. **Scaffold & Script (`Stage 0-1`):**
+   - `python tools/new_video.py <slug> --format <whiteboard|splitcard|cutout|editorial>`
+   - Write `videos/<slug>/SCRIPT.md` with a clean **Words only** section at the top and a **Storyboard** table mapping spoken lines to visual beats.
+2. **Ingest (`Stage 2`):**
+   - `python tools/concat_takes.py videos/<slug>/raw -o videos/<slug>/work/take.mp4`
+   - Never flip/unmirror or auto-colour-grade raw footage.
+3. **Transcribe, Auto-Cut & Silence Audit (`Stage 3`):**
+   - `python tools/transcribe.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json`
+   - `python tools/auto_keep.py videos/<slug>/work/words.json videos/<slug>/work/keep.json --max-gap 0.30`
+   - Review `work/words.script.txt` against `SCRIPT.md`, drop retakes/stutters, never merge across pauses > `0.30s`.
+   - `python tools/cut.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json videos/<slug>/work/keep.json videos/<slug>/work/cut.mp4`
+   - Mandatory gate: `python tools/check_silence.py videos/<slug>/work/cut.mp4 --words videos/<slug>/work/words.cut.json`
+4. **HyperFrames Composition & Visual Inspection (`Stage 4`):**
+   - Read `formats/<format>/README.md` before editing `videos/<slug>/build_hf.py`.
+   - Anchor scenes and `data-at` pops to exact word timestamps in `work/words.cut.json`.
+   - Visual change every 2-3s, close micro-gaps `< 0.60s`, keep stamps/overlays clear of captions.
+   - Generate `hf/index.html`, run `npm run check`, take snapshots with `npx --yes hyperframes@0.10.15 snapshot --at 2,8,16,25,35 --out ../work/snaps`, inspect the PNGs for layout/typo bugs, then run `npm run render`.
+5. **Audio Mix & Final Gate (`Stage 5`):**
+   - `python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4` (or pass a music track + `--drop` / `--land`).
+   - Run `tools/check_silence.py` on `out/final.mp4` before delivering.

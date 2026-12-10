@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+videos/*/raw/
+videos/*/work/
+videos/*/out/
+videos/*/hf/node_modules/
+videos/*/hf/out/
+out/*
+!out/.gitkeep
+reference/*.mp4
+reference/*.mov
+.DS_Store
+Thumbs.db
