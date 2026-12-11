@@ -1,6 +1,6 @@
 ---
 name: reels-studio
-description: End-to-end vertical tech reel editing pipeline using FFmpeg, WhisperX, and HyperFrames (scaffolding, scripting + storyboards, word-edge jump cuts, silence audits, 4 visual formats: whiteboard/splitcard/cutout/editorial, snapshot inspection, and -14 LUFS loudness mixing). Use when creating, scripting, cutting, or rendering short-form vertical videos inside a Reel Kit workspace.
+description: "End-to-end vertical tech reel editing pipeline using FFmpeg, WhisperX, and HyperFrames (scaffolding, scripting + storyboards, word-edge jump cuts, silence audits, 4 visual formats - whiteboard, splitcard, cutout, editorial - snapshot inspection, and -14 LUFS loudness mixing). Use when creating, scripting, cutting, or rendering short-form vertical videos inside a Reel Kit workspace."
 ---
 
 # Reels Studio
