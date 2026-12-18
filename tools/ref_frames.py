@@ -15,8 +15,11 @@ import subprocess
 import tempfile
 
 
+FONTS = pathlib.Path(__file__).resolve().parents[1] / "templates" / "hf" / "assets" / "fonts"
+
+
 def run(cmd):
-    return subprocess.run(cmd, check=True, capture_output=True, text=True)
+    return subprocess.run(cmd, cwd=FONTS, check=True, capture_output=True, text=True)
 
 
 def main():
@@ -26,11 +29,11 @@ def main():
     ap.add_argument("--max-cuts", type=int, default=24)
     args = ap.parse_args()
 
-    video = pathlib.Path(args.video)
-    out = pathlib.Path(args.out_dir)
+    video = pathlib.Path(args.video).resolve()
+    out = pathlib.Path(args.out_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     vid = video.stem
-    stamp = "drawtext=text='%{pts\\:hms}':x=8:y=8:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6"
+    stamp = "drawtext=fontfile=GeistMono.ttf:text='%{pts\\:hms}':x=8:y=8:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6"
 
     for old in out.glob(f"{vid}.timeline-*.jpg"):
         old.unlink()
@@ -48,7 +51,7 @@ def main():
             times = [times[int(i * step)] for i in range(args.max_cuts)]
         times = [0.0] + times
         for i, t in enumerate(times):
-            label = f"drawtext=text='{t:.1f}s':x=8:y=8:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6"
+            label = f"drawtext=fontfile=GeistMono.ttf:text='{t:.1f}s':x=8:y=8:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6"
             run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t + 0.05:.2f}", "-i", str(video), "-frames:v", "1",
                  "-vf", f"scale=360:-1,{label}", f"{tmp}/c{i:03d}.png"])
         rows = (len(times) + 5) // 6
