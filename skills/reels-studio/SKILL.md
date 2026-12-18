@@ -1,6 +1,6 @@
 ---
 name: reels-studio
-description: "End-to-end vertical tech reel editing pipeline using FFmpeg, WhisperX, and HyperFrames (scaffolding, scripting + storyboards, word-edge jump cuts, silence audits, 4 visual formats - whiteboard, splitcard, cutout, editorial - snapshot inspection, and -14 LUFS loudness mixing). Use when creating, scripting, cutting, or rendering short-form vertical videos inside a Reel Kit workspace."
+description: "End-to-end vertical tech reel editing pipeline using FFmpeg, WhisperX, and HyperFrames (scaffolding, scripting + storyboards, word-edge jump cuts, silence audits, 4 visual formats - whiteboard, splitcard, cutout, editorial - snapshot inspection, and -14 LUFS loudness mixing). Use when creating, scripting, cutting, or rendering short-form vertical videos inside a Reel Kit workspace, or when turning a link to someone's reel into a new reusable edit format."
 ---
 
 # Reels Studio
@@ -41,3 +41,11 @@ Verify dependencies with:
 5. **Audio Mix & Final Gate (`Stage 5`):**
    - `python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4` (or pass a music track + `--drop` / `--land`).
    - Run `tools/check_silence.py` on `out/final.mp4` before delivering.
+
+## 3. Turn a reel link into a new format
+
+When the creator sends a reel they want to copy the editing style of:
+1. `python tools/fetch_clips.py --info -o reference <url>` downloads the video and its creator credit.
+2. `python tools/transcribe.py reference/<id>.mp4 reference/<id>.words.json` times every word.
+3. `python tools/ref_frames.py reference/<id>.mp4 formats/<name>/reference` saves stamped timeline and cut sheets.
+4. Follow "Adding a new format from a reference reel" in `formats/README.md` to build the template, prove it on the creator's own footage, and add it to the catalog.

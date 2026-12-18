@@ -49,8 +49,8 @@ Shared across formats: `tools/` (cut, captions timing, silence gate, mix), `temp
 
 ## Adding a new format from a reference reel
 
-1. **Pull it:** `yt-dlp` the reel into `reference/<id>.mp4` (gitignored), save its info (creator, likes, comments, date).
-2. **Transcribe:** word timestamps into `reference/<id>.transcript.txt` (same line format as the others).
+1. **Pull it:** `python tools/fetch_clips.py --info -o reference <url>` downloads the reel to `reference/<id>.mp4` (gitignored) with `<id>.info.json` (creator, likes, comments, date) for the credit line.
+2. **Transcribe:** `python tools/transcribe.py reference/<id>.mp4 reference/<id>.words.json` writes word timestamps and a readable `reference/<id>.words.script.txt`.
 3. **Study it:** `python tools/ref_frames.py reference/<id>.mp4 formats/<name>/reference` saves stamped timeline and cut sheets from the real reel (commit them; the mp4 stays local). Pull 3 to 4 full-res frames too. Measure the layout in px, list every card kind, time each beat against the transcript, and note why it performs (comments vs likes, pace of visual change).
 4. **Build it:** `formats/<name>/template.tpl` + `build_hf.py` (+ helpers). Reuse `render_hf_html`, captions timing and the `data-at` pop system. Use only OFL fonts, saved to `templates/hf/assets/fonts/`.
 5. **Prove it:** build a test render from any cut take (`work/cut.mp4` + `words.cut.json`), run `hyperframes check` and `snapshot`, look at the frames next to `reference/` and fix until it matches. Save the contact sheet as `demo.jpg`.
