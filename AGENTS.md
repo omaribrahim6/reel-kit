@@ -19,6 +19,8 @@ Agent playbook for producing short-form vertical tech reels (Instagram Reels / T
    .venv/bin/python tools/new_video.py <slug> --format <format>
    ```
    (On Windows: `.venv\Scripts\python.exe tools\new_video.py <slug> --format <format>`)
+3. Read the chosen format's `README.md` before scripting: length, rhythm and card kinds differ per format.
+4. When the creator sends a link to a reel they like as a new format, follow "Adding a new format from a reference reel" in `formats/README.md`: pull it, transcribe it, study its frames, build the format, prove it on their footage, then add it to the catalog.
 
 ### Stage 1 - Research, Script & Storyboard (`videos/<slug>/SCRIPT.md`)
 1. Verify all stats, repo names, and technical details from real sources first (never leave placeholders).

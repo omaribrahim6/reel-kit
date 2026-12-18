@@ -93,6 +93,12 @@ Open the repo in your coding agent. In a fresh workspace, the [project generator
 
 > Follow stages 2 through 5 in AGENTS.md for `videos/001-my-first-reel`. Flag repeated takes for me to review. Show me caption and diagram snapshots before rendering. Use a voice-only mix and check the final file for silence.
 
+**To copy a creator's editing style**, send your agent a link to their reel:
+
+> Turn this reel into a new format called `my-style`: <link>. Follow "Adding a new format from a reference reel" in formats/README.md and prove it on my last cut.
+
+The agent downloads the reel with its creator credit, transcribes it, saves stamped frame sheets, then builds and tests a template until your footage matches the reference. The new format shows up in `new_video.py --format` once it has a `build_hf.py`.
+
 The default [transcriber](tools/transcribe.py) uses English speech and runs on CPU. The first run downloads model weights. The finished reel goes in `videos/001-my-first-reel/out/final.mp4`.
 
 ## Editing pipeline
