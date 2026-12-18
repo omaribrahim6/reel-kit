@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 556" width="1200" height="556" role="img" aria-labelledby="title">
+  <title id="title">Storyboard examples of the whiteboard, splitcard, cutout and editorial formats</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#cbbda5"/>
+    </pattern>
+    <pattern id="film" width="28" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="9" x="7" y="1" rx="2" fill="#46466a"/>
+    </pattern>
+    <clipPath id="frame"><rect width="249" height="442" rx="7"/></clipPath>
+    <g id="host" stroke="#12132d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-117 200L-99 118Q-95 98 -70 91L-29 78H29L70 91Q95 98 99 118L117 200Z" fill="currentColor"/>
+      <path d="M-27 51V79L-39 82Q-4 125 39 82L26 78V51Z" fill="#dc795a"/>
+      <path d="M-26 58L26 60V69L-11 90L-27 80Z" fill="#16162d" stroke="none"/>
+      <path d="M-40 83Q-2 129 40 83M-78 121L-67 178M76 118L68 173" fill="none"/>
+      <path d="M-44 -8Q-61 -17 -56 4Q-53 18 -43 19L-31 47Q-15 62 0 62Q16 62 31 47L43 19Q57 15 56 -3Q55 -16 44 -8L43 -41L13 -60L-39 -45Z" fill="#ffad75"/>
+      <path d="M-43 -2L-50 -23Q-65 -38 -50 -51Q-53 -71 -32 -68Q-19 -87 -4 -75Q11 -90 26 -73Q48 -78 48 -57Q66 -51 54 -32L46 -6L38 -19L35 -38Q20 -30 12 -43Q-5 -28 -18 -40Q-24 -30 -35 -31L-37 -13Z" fill="#171731"/>
+      <path d="M-41 -44Q-38 -54 -30 -53M-17 -61Q-10 -69 -3 -62M16 -56Q24 -63 30 -51" fill="none" stroke="#484364"/>
+      <path d="M-40 15L-27 38L-13 31H14L27 38L40 15L37 39Q33 62 3 67Q-20 67 -34 45Z" fill="#171731"/>
+      <path d="M-13 37Q1 40 14 36Q3 53 -13 37" fill="#ffefd4" stroke="none"/>
+      <path d="M0 1L-4 19L3 20M-28 -17L-16 -19M15 -19L28 -17" fill="none" stroke-width="3"/>
+      <circle cx="-21" cy="1" r="3"/><circle cx="21" cy="1" r="3"/>
+      <g fill="none"><circle cx="-22" r="17"/><circle cx="22" r="17"/><path d="M-5 -2Q0 -6 5 -2M40 -5L46 -9M-40 -5L-46 -9"/></g>
+      <rect x="-7" y="101" width="14" height="19" fill="#14142d" rx="4"/>
+      <circle cy="107" r="2" stroke="none" fill="#ff9069"/>
+    </g>
+    <g id="spark" fill="#ffe8bb"><path d="M0 -20Q2 -2 17 0Q2 2 0 20Q-2 2 -17 0Q-2 -2 0 -20"/></g>
+    <g id="check" stroke="#161633" stroke-width="4" fill="none"><rect x="0" y="0" width="27" height="27" rx="4"/><path d="M5 11L13 20L33 -4"/></g>
+  </defs>
+  <rect width="1200" height="556" fill="#111239"/>
+  <rect y="12" width="1200" height="12" fill="url(#film)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#111239" font-weight="bold">
+    <g transform="translate(42 41)" clip-path="url(#frame)">
+      <rect width="249" height="442" fill="#fff7df"/>
+      <rect width="249" height="442" fill="url(#dots)"/>
+      <g transform="rotate(-4 124 48)">
+        <path d="M28 57L220 52" stroke="#ffb654" stroke-width="17"/>
+        <text x="124" y="55" font-size="29">How it works</text>
+      </g>
+      <g stroke="#171832" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 101L128 99L125 148L27 150Z" fill="#b9beff"/>
+        <path d="M137 124Q185 119 183 179L172 165M183 179L193 162" fill="none"/>
+        <path d="M125 196L225 193L224 242L125 244Z" fill="#ff9777"/>
+        <path d="M107 222Q64 224 65 276L52 260M65 276L76 259" fill="none"/>
+        <path d="M34 295L135 292L137 344L33 346Z" fill="#ffcb60"/>
+        <path d="M166 302L181 318L214 275" stroke="#30906c" stroke-width="9" fill="none"/>
+      </g>
+      <g font-size="24"><text x="76" y="133">Clip</text><text x="175" y="227">Cut</text><text x="85" y="328">Mix</text></g>
+      <rect y="373" width="249" height="69" fill="#191936"/>
+      <text x="124" y="417" font-size="29" fill="#fff7df">THREE STEPS</text>
+    </g>
+    <g transform="translate(331 41)" clip-path="url(#frame)">
+      <rect width="249" height="442" fill="#343288"/>
+      <rect x="14" y="15" width="221" height="166" rx="10" fill="#fff2d6"/>
+      <g font-size="24" text-anchor="start">
+        <use xlink:href="#check" x="38" y="42"/><text x="86" y="65">Pauses</text>
+        <use xlink:href="#check" x="38" y="86"/><text x="86" y="109">Retakes</text>
+        <use xlink:href="#check" x="38" y="130"/><text x="86" y="153">Captions</text>
+      </g>
+      <text x="124" y="224" font-size="31" fill="#fff4d7">THE <tspan fill="#ffb750">EDIT</tspan></text>
+      <rect x="15" y="250" width="219" height="176" fill="#ff9a76"/>
+      <path d="M15 400L155 250H234V427H15Z" fill="#f77c62"/>
+      <use xlink:href="#host" transform="translate(124 328) scale(.84)" color="#fff1d1"/>
+      <path d="M48 250H15V285M201 250H234V285M15 392V426H48M201 426H234V392" fill="none" stroke="#fff6df" stroke-width="6"/>
+    </g>
+    <g transform="translate(620 41)" clip-path="url(#frame)">
+      <rect width="249" height="442" fill="#24263c"/>
+      <path d="M0 38H249M0 85H249" stroke="#535571" stroke-width="2"/>
+      <circle cx="21" cy="19" r="5" fill="#ff8964"/><circle cx="39" cy="19" r="5" fill="#ffbc55"/><circle cx="57" cy="19" r="5" fill="#8bd9bb"/>
+      <text x="20" y="70" text-anchor="start" fill="#b8c6ff" font-size="22">/ reel-kit</text>
+      <rect x="159" y="49" width="73" height="26" rx="5" fill="#80d2ad"/>
+      <text x="195" y="68" font-size="16">Code</text>
+      <g fill="none" stroke="#777e9a" stroke-width="6">
+        <path d="M47 111H112M47 140H139M47 169H88M47 198H109M47 227H95M170 111H226M185 140H226M175 169H226M191 198H226M173 227H226"/>
+      </g>
+      <g fill="#9eaeff"><path id="folder" d="M18 104H25L28 107H36V118H18Z"/><use xlink:href="#folder" y="29"/><use xlink:href="#folder" y="58"/><use xlink:href="#folder" y="87"/><use xlink:href="#folder" y="116"/></g>
+      <rect x="16" y="251" width="217" height="163" rx="6" stroke="#71748c" stroke-width="2" fill="#1c1e32"/>
+      <path d="M27 272H221M27 289H160M27 306H185" stroke="#6f7391" stroke-width="5"/>
+      <path d="M0 457L12 349Q15 326 83 309L76 283Q47 262 61 237Q31 168 86 158Q119 128 157 151Q222 157 191 240Q203 268 173 284L164 309Q230 326 236 350L249 457H0Z" stroke="#fff6df" stroke-width="7" fill="#fff6df"/>
+      <use xlink:href="#host" transform="translate(125 242) scale(1.12)" color="#6668d4"/>
+      <text x="124" y="402" fill="#fff8e6" stroke="#111239" stroke-width="7" paint-order="stroke" font-size="33">CLONE</text>
+    </g>
+    <g transform="translate(909 41)" clip-path="url(#frame)">
+      <rect width="249" height="442" fill="#fa8868"/>
+      <path d="M0 23H249M15 50H234" stroke="#151632" stroke-width="2"/>
+      <text x="124" y="43" letter-spacing="4" font-size="14">ISSUE 01</text>
+      <g font-family="Georgia,serif" font-weight="normal" letter-spacing="-6">
+        <text x="120" y="122" font-size="92" font-style="italic">The</text>
+        <text x="119" y="203" font-size="112" fill="#fff1d6">Edit</text>
+      </g>
+      <use xlink:href="#spark" x="205" y="85"/><use xlink:href="#spark" x="32" y="233"/>
+      <use xlink:href="#host" transform="translate(127 276) rotate(-7) scale(1.55)" color="#ffbd55"/>
+      <rect x="43" y="374" width="163" height="38" rx="4" fill="#161633"/>
+      <text x="124" y="400" font-size="21" fill="#fff6e3">Behind it all</text>
+    </g>
+    <g fill="#fff1db" font-size="29">
+      <text x="166" y="530">Whiteboard</text><text x="456" y="530">Splitcard</text>
+      <text x="744" y="530">Cutout</text><text x="1034" y="530">Editorial</text>
+    </g>
+  </g>
+</svg>

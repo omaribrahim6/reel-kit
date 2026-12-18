@@ -1,87 +1,110 @@
-# Reel Kit (AI Reels Studio)
+<h1 align="center">Reel Kit</h1>
 
-An agent-driven studio for short-form vertical tech reels (Instagram Reels, TikTok, YouTube Shorts): from raw phone clips to word-accurate jump cuts, animated captions, B-roll cards, diagrams, and loudness-normalized renders.
+<p align="center">
+  <strong>Edit vertical video with your coding agent, from raw takes to a finished MP4.</strong><br>
+  Cut pauses and retakes, time captions to each word, and mix the audio locally.
+</p>
 
-No Premiere or CapCut timeline dragging. Built to run locally with **FFmpeg**, **WhisperX**, and **HyperFrames**, driven by **T3 Code**, **Claude Code**, **Codex**, **Gemini / Antigravity**, **Cursor**, or **OpenCode**.
+<p align="center">
+  <a href="#formats"><img alt="4 edit formats" src="https://img.shields.io/badge/edit_formats-4-f6866a?style=flat-square&amp;labelColor=252650"></a>
+  <a href="#editing-pipeline"><img alt="1080 × 1920 MP4" src="https://img.shields.io/badge/MP4-1080_%C3%97_1920-5159ad?style=flat-square&amp;labelColor=252650"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-26775f?style=flat-square&amp;labelColor=252650"></a>
+</p>
 
----
+<p align="center">
+  <a href="https://omaribrahim.me/content/reel-kit"><strong>Setup prompt</strong></a> &nbsp;·&nbsp;
+  <a href="#quick-start">Install</a> &nbsp;·&nbsp;
+  <a href="#formats">Formats</a> &nbsp;·&nbsp;
+  <a href="#your-first-reel">First reel</a>
+</p>
 
-## Quick Start
+<a href="#formats"><img width="100%" src="docs/formats.svg" alt="Illustrated layouts for Whiteboard, Splitcard, Cutout and Editorial, from left to right."></a>
 
-### 1. Clone and set up the workspace
+## Formats
 
-```bash
+Choose a layout **before you film**. The illustrations above show where the presenter, captions and graphics sit in each one.
+
+| Format | How to shoot it | What goes on screen |
+| --- | --- | --- |
+| [`whiteboard`](formats/whiteboard/README.md) | Sit down and explain a process. | Full-screen diagrams and numbered steps alternate with the presenter. This is the default. |
+| [`splitcard`](formats/splitcard/README.md) | Stay seated and demo one tool. | A card sits above your face, with captions between the two. |
+| [`cutout`](formats/cutout/README.md) | Stand and walk through a site or repo. | Your silhouette sits over the page, with short captions across your chest. |
+| [`editorial`](formats/editorial/README.md) | Sit down for a breakdown or reaction. | Titles tuck behind your head. Prompt bars, covers and picture-in-picture clips follow the story. |
+
+## Quick start
+
+[Copy the setup prompt](https://omaribrahim.me/content/reel-kit) to have your coding agent walk through the install, or run the commands below.
+
+You'll need Git, **Python 3.10–3.13** for [WhisperX](https://pypi.org/project/whisperx/), **Node.js 22.19+** with npm and npx for [HyperFrames 0.10.15](https://registry.npmjs.org/hyperframes/0.10.15), and **FFmpeg** with **ffprobe** on your PATH. The [eight fonts](templates/hf/assets/fonts/) are included.
+
+```sh
 git clone https://github.com/omaribrahim6/reel-kit.git
 cd reel-kit
+```
+
+**macOS or Linux**
+
+```sh
 python3 -m venv .venv
+.venv/bin/python -m pip install whisperx yt-dlp pillow
+.venv/bin/python install.py
 ```
 
-Activate your venv and install Python deps (or run the doctor):
+**Windows PowerShell**
 
-**macOS / Linux:**
-```bash
-.venv/bin/pip install whisperx yt-dlp pillow
-.venv/bin/python tools/setup.py
-python3 install.py
-```
-
-**Windows PowerShell:**
 ```powershell
-.venv\Scripts\pip.exe install whisperx yt-dlp pillow
-.venv\Scripts\python.exe tools\setup.py
-python install.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install whisperx yt-dlp pillow
+.\.venv\Scripts\python.exe install.py
 ```
 
-`install.py` installs the `reels-studio` skill into your detected agent harnesses (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.cursor/skills`, `~/.config/opencode/skills`, or `~/.agents/skills`).
+The [installer](install.py) adds the [`reels-studio` skill](skills/reels-studio/SKILL.md) to detected agent directories and runs the [setup check](tools/setup.py). Look for `[OK] Python module: whisperx` before editing. A missing WhisperX install only produces a warning.
 
-Or install just the skill with the Agent Skills CLI:
-```bash
-npx skills add omaribrahim6/reel-kit
-```
+<details>
+<summary><strong>Install the skill locally or repeat the checks</strong></summary>
 
-### 2. Scaffold your first reel
+- Add `--local .` to the installer command to keep the skill in this project's `.agents/skills` and `.claude/skills`.
+- If you already have the workspace and dependencies, `npx skills add omaribrahim6/reel-kit` installs just the skill.
+- To check the environment again, run `.venv/bin/python tools/setup.py --check` or `.\.venv\Scripts\python.exe tools\setup.py --check` on Windows.
 
-```bash
+</details>
+
+## Your first reel
+
+From the repo root, create a project. Replace `whiteboard` with any [format](#formats) above.
+
+```sh
 .venv/bin/python tools/new_video.py my-first-reel --format whiteboard
 ```
 
-Available formats (see [formats/README.md](formats/README.md)):
-- `whiteboard` (default): full-frame talking head + Excalidraw-style step-by-step whiteboard diagrams + dark cards + ALL CAPS captions.
-- `splitcard`: card on top, caption in the middle, framed talking head at the bottom + comment-keyword CTA.
-- `cutout`: standing presenter cut out cleanly over scrolling GitHub pages, READMEs, and repo cards.
-- `editorial`: behind-head depth typography, prompt bars, tool badges, magazine covers, opt-in colour grade reveals, 3x3 reel walls, and pause-and-play PiP.
+On Windows PowerShell:
 
-### 3. Open the folder in your AI coding agent
+```powershell
+.\.venv\Scripts\python.exe tools\new_video.py my-first-reel --format whiteboard
+```
 
-Open `reel-kit/` in T3 Code, Claude Code, Codex, Cursor, or Antigravity and tell it:
-> "Write a script and storyboard for `videos/001-my-first-reel/SCRIPT.md` about [your topic]."
+Open the repo in your coding agent. In a fresh workspace, the [project generator](tools/new_video.py) creates `videos/001-my-first-reel/`. Use the folder it prints if you already have other reels.
 
-Drop your raw phone clips into `videos/001-my-first-reel/raw/`, then tell the agent:
-> "Run stages 2 to 5 on `videos/001-my-first-reel`."
+**Before filming**, try a prompt like this:
 
----
+> Write a 30-second script in `videos/001-my-first-reel/SCRIPT.md` about how I cut pauses from a recording. Put the spoken lines first. Storyboard a waveform, a pause and the jump cut that removes it.
 
-## Pipeline Stages
+**After filming**, copy your clips into `videos/001-my-first-reel/raw/` in playback order. Then ask:
 
-1. **Research & Storyboard (`SCRIPT.md`)**: clean words-only teleprompter section + visual storyboard table before touching footage.
-2. **Ingest (`tools/concat_takes.py`)**: joins phone clips in exact order without flipping or colour-grading.
-3. **Transcribe & Auto-Cut (`tools/transcribe.py` -> `tools/auto_keep.py` -> `tools/cut.py`)**: word-level WhisperX timestamps, splits pauses > `0.30s`, alternating `1.0x` / `1.14x` punch-ins, verified by `tools/check_silence.py`.
-4. **Captions & B-Roll (`build_hf.py` + HyperFrames)**: every visual beat anchored to exact word timestamps, micro-gaps closed automatically (`>= 0.60s`), visually inspected via `hyperframes snapshot` before rendering.
-5. **Audio Mix (`tools/mix.py`)**: `-14 LUFS` voice loudness normalization (voice-only for in-app IG/TikTok audio, or mixed with local music under `-11 dB`).
+> Follow stages 2 through 5 in AGENTS.md for `videos/001-my-first-reel`. Flag repeated takes for me to review. Show me caption and diagram snapshots before rendering. Use a voice-only mix and check the final file for silence.
 
----
+The default [transcriber](tools/transcribe.py) uses English speech and runs on CPU. The first run downloads model weights. The finished reel goes in `videos/001-my-first-reel/out/final.mp4`.
 
-## Requirements
+## Editing pipeline
 
-- **Python 3.10+** (`.venv` with `whisperx`, `yt-dlp`, `pillow`)
-- **FFmpeg & FFprobe** on `PATH`
-- **Node.js 18+ & npx** (for `hyperframes`)
-- All 8 open-license (OFL) fonts are bundled in `templates/hf/assets/fonts/`.
+| Stage | What happens |
+| --- | --- |
+| 1. [Storyboard](templates/SCRIPT.template.md) | Separate the teleprompter copy from the shot list and visual cues. |
+| 2. [Join takes](tools/concat_takes.py) | Combine clips into `work/take.mp4`, preserving the original footage. |
+| 3. [Cut](tools/auto_keep.py) | WhisperX timestamps each word. Split at pauses longer than 0.30 seconds, review retakes and [cut](tools/cut.py) with alternating 1× and 1.14× punch-ins. |
+| 4. [Compose](formats/README.md) | Time captions and B-roll to `work/words.cut.json`. Check HyperFrames snapshots for overlaps before rendering. |
+| 5. [Mix](tools/mix.py) | Target −14 LUFS for voice, optionally add music and run the [silence check](tools/check_silence.py) on the export. |
 
-Run `.venv/bin/python tools/setup.py --check` at any time to verify your machine.
+See the [editing playbook](AGENTS.md) for individual commands. Add your filming and editing preferences to [NOTES.md](NOTES.md) so your agent can reuse them on the next reel.
 
----
-
-## License
-
-MIT
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://omaribrahim.me/content">More tools by Omar Ibrahim</a></p>
