@@ -102,5 +102,51 @@ class Cut(MediaTest):
         self.assertFalse((self.dir / "words.cut.json").exists())
 
 
+class FetchClips(MediaTest):
+    def fetch(self, *flags, clips=("good", "bad")):
+        tool = load_tool("fetch_clips")
+
+        def download(url, out_dir, stem, write_info=False):
+            if url.endswith("bad"):
+                raise RuntimeError("private reel")
+            path = out_dir / f"{stem}.mp4"
+            path.write_bytes(b"raw")
+            return path, {}
+
+        def tile(src, dst, **_):
+            dst.write_bytes(b"tile")
+
+        argv = ["fetch_clips.py", "-o", str(self.dir), *flags,
+                *(f"https://x.test/reel/{clip}" for clip in clips)]
+        with mock.patch.object(tool, "download_one", download), mock.patch.object(tool, "make_wall_tile", tile), \
+                mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(RuntimeError, "private reel"):
+            tool.main()
+
+    def test_a_failed_clip_keeps_finished_tiles_usable_and_removes_raw_downloads(self):
+        self.fetch("--wall-grid")
+        [entry] = json.loads((self.dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertTrue((self.dir / entry["tile"]).exists())
+        self.assertFalse((self.dir / "_raw").exists())
+
+    def test_a_run_with_no_finished_tiles_leaves_the_last_manifest_alone(self):
+        (self.dir / "manifest.json").write_text("[1]", encoding="utf-8")
+        self.fetch("--wall-grid", clips=("bad",))
+        self.assertEqual((self.dir / "manifest.json").read_text(encoding="utf-8"), "[1]")
+
+    def test_a_failed_clip_never_removes_downloads_you_asked_to_keep(self):
+        self.fetch("--wall-grid", "--keep-raw")
+        self.assertTrue((self.dir / "_raw" / "good.mp4").exists())
+
+    def test_a_failed_plain_download_keeps_the_earlier_files(self):
+        self.fetch()
+        self.assertTrue((self.dir / "good.mp4").exists())
+
+    def test_url_files_saved_by_notepad_load(self):
+        urls = self.dir / "urls.txt"
+        urls.write_text("https://x.test/reel/one\n", encoding="utf-8-sig")
+        self.assertEqual(load_tool("fetch_clips").load_urls([], urls), ["https://x.test/reel/one"])
+
+
 if __name__ == "__main__":
     unittest.main()
