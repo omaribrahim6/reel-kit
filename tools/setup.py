@@ -50,6 +50,17 @@ def install_python_pkg(pkg):
     subprocess.run(cmd, check=True)
 
 
+def node_version_ok(version):
+    """HyperFrames 0.10.15 refuses to start on anything older than Node 22.19."""
+    parts = version.strip().lstrip("v").split(".")
+    return len(parts) >= 2 and all(p.isdigit() for p in parts[:2]) and (int(parts[0]), int(parts[1])) >= (22, 19)
+
+
+def python_version_ok(version):
+    """WhisperX supports Python 3.10 to 3.13."""
+    return (3, 10) <= tuple(version[:2]) < (3, 14)
+
+
 def has_module(name):
     return importlib.util.find_spec(name) is not None
 
@@ -65,6 +76,8 @@ def main():
 
     print(f"Reels Studio setup ({platform.system()} / Python {sys.version.split()[0]})")
     print(f"Interpreter: {sys.executable}")
+    if not python_version_ok(sys.version_info):
+        failures.append("Python 3.10 to 3.13 is required (WhisperX does not support this version)")
 
     # 1. yt-dlp (prefer Python module inside .venv so Windows & Linux never hit PATH issues)
     if not has_module("yt_dlp"):
@@ -90,6 +103,7 @@ def main():
         ("ffmpeg", ("ffmpeg", "ffmpeg.exe"), "Install FFmpeg and add to PATH (winget install Gyan.FFmpeg on Windows)"),
         ("ffprobe", ("ffprobe", "ffprobe.exe"), "Install FFmpeg/ffprobe and add to PATH"),
         ("node", ("node", "node.exe"), "Install Node.js LTS (winget install OpenJS.NodeJS.LTS on Windows)"),
+        ("npm", ("npm", "npm.cmd"), "Installed with Node.js"),
         ("npx", ("npx", "npx.cmd"), "Installed with Node.js / npm"),
     ]
     for label, names, hint in checks:
@@ -98,6 +112,12 @@ def main():
             print(f"  [OK] {label}: {hit}")
         else:
             failures.append(f"{label} not found on PATH. {hint}")
+
+    node = find_bin("node", "node.exe")
+    if node:
+        version = subprocess.run([node, "--version"], capture_output=True, text=True, check=False).stdout.strip()
+        if not node_version_ok(version):
+            failures.append(f"Node.js 22.19 or newer is required, found {version or 'an unknown version'}")
 
     # 3. Python media libraries (in .venv)
     for mod, required in (("PIL", True), ("whisperx", False)):
