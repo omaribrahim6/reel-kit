@@ -12,6 +12,7 @@ import argparse
 import json
 import pathlib
 import subprocess
+import sys
 
 PAD_IN, PAD_OUT = 0.04, 0.10  # seconds kept before the first / after the last word of a shot
 PUNCH = 1.14                  # punch-in zoom factor on alternate shots
@@ -27,6 +28,11 @@ args = ap.parse_args()
 
 words = json.loads(pathlib.Path(args.words).read_text(encoding="utf-8"))
 keep = json.loads(pathlib.Path(args.keep).read_text(encoding="utf-8"))
+if not keep:
+    sys.exit("keep.json has no ranges to keep")
+for r in keep:
+    if not (isinstance(r, list) and len(r) == 2 and all(type(i) is int for i in r) and 0 <= r[0] <= r[1] < len(words)):
+        sys.exit(f"keep.json: {r} is not a [first, last] range of word indexes from 0 to {len(words) - 1}")
 dur = float(subprocess.check_output(
     ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", args.video]).decode().strip())
 
@@ -34,8 +40,10 @@ shots = []
 for a, b in keep:
     s = max(0.0, words[a]["s"] - PAD_IN)
     e = min(dur, words[b]["e"] + PAD_OUT)
-    if shots and s < shots[-1]["e"]:  # never overlap the previous shot's tail
+    if shots and a > shots[-1]["b"] and s < shots[-1]["e"]:  # never overlap the previous shot's tail
         s = shots[-1]["e"]
+    if e <= s:
+        sys.exit(f"{args.video} ends before words {a} to {b} finish; were {args.words} and the video made from the same take?")
     shots.append({"s": s, "e": e, "a": a, "b": b})
 
 parts, labels = [], []
@@ -65,7 +73,7 @@ for k, sh in enumerate(shots):
     for w in words[sh["a"]: sh["b"] + 1]:
         cut_words.append({"i": len(cut_words), "src": w["i"], "w": w["w"], "shot": k,
                           "s": round(offset + max(0.0, w["s"] - sh["s"]), 3),
-                          "e": round(offset + (w["e"] - sh["s"]), 3)})
+                          "e": round(offset + max(0.0, w["e"] - sh["s"]), 3)})
     offset += sh["e"] - sh["s"]
 cw = out.with_name("words.cut.json")
 cw.write_text(json.dumps(cut_words, indent=0), encoding="utf-8")
