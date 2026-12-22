@@ -58,7 +58,7 @@ def main():
 
     # Copy SCRIPT.md and build_hf.py starters
     script_tpl = (TEMPLATES_DIR / "SCRIPT.template.md").read_text(encoding="utf-8")
-    (target / "SCRIPT.md").write_text(script_tpl.replace("{{TITLE}}", folder_name), encoding="utf-8")
+    (target / "SCRIPT.md").write_text(script_tpl.replace("{{TITLE}}", folder_name).replace("{{FORMAT}}", args.format), encoding="utf-8")
 
     build_tpl = (FORMATS_DIR / args.format / "build_hf.py").read_text(encoding="utf-8")
     (target / "build_hf.py").write_text(build_tpl.replace("{{SLUG}}", folder_name), encoding="utf-8")

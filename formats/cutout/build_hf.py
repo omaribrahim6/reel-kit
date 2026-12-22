@@ -1,6 +1,6 @@
 """Build hf/index.html for {{SLUG}} in the cutout format.
 
-Spec: formats/cutout/README.md (study formats/cutout/reference/ first)
+Spec: formats/cutout/README.md
 Run from the studio root, after cutting:
   npx --yes hyperframes@0.10.15 remove-background videos/{{SLUG}}/work/cut.mp4 -o videos/{{SLUG}}/hf/assets/cutout.webm
   .venv/Scripts/python videos/{{SLUG}}/build_hf.py

@@ -2,9 +2,9 @@
 
 Presenter **standing, upper body**, cut out of his own background and placed in front of full-screen content: GitHub pages that scroll and get highlighted, a stack of repo cards, a portrait grid, big counters. He jumps between full size, a bottom corner and small on black. One word of caption at a time on his chest. Between content beats he is just himself in his real room.
 
-**Copy from `reference/`** (frames from the real reel): `Dgvvi5Txj8U.cuts.jpg` = every cut with its time, `Dgvvi5Txj8U.timeline-NN.jpg` = every 0.5 s. Run `hyperframes snapshot` to inspect your cutout framing.
+**The source frames are not in this repo** (they belong to the creator). To compare against the real edit, pull the reel below with steps 1 to 3 of [Adding a new format](../README.md#adding-a-new-format-from-a-reference-reel). Run `hyperframes snapshot` to inspect your cutout framing.
 
-Source (local copy in `reference/`, mp4 gitignored, transcript committed):
+Source:
 | Reel | Posted | Length | Likes / comments | Shape |
 |---|---|---|---|---|
 | [Four horsemen of vibe coding](https://www.instagram.com/reel/Dgvvi5Txj8U/) `Dgvvi5Txj8U` | 2026-12-09 | 84 s | **3,335 / 1,203** | Series episode, 4-repo roundup |
@@ -71,7 +71,7 @@ Fonts (OFL, in `templates/hf/assets/fonts/`): Montserrat, Oswald.
 1. Cut as usual (`cut.py`, silence gate).
 2. Matte (local, free): `npx --yes hyperframes@0.10.15 remove-background videos/<slug>/work/cut.mp4 -o videos/<slug>/hf/assets/cutout.webm`. Use `tools/cutout_matte.py --start <s> --end <e>` to only matte the segments that need a cutout, keeping local CPU time fast.
 3. Pages: screenshot at phone width with HyperFrames' bundled Chrome, e.g. `chrome-headless-shell --no-sandbox --hide-scrollbars --window-size=430,1700 --force-device-scale-factor=2.512 --user-agent="<iPhone UA>" --screenshot=repo.png https://github.com/<owner>/<repo>` (1080 px wide). Read off the image px for `sweep()`.
-4. Fill `MOVES`, `SCENES`, `OVERLAYS` in `build_hf.py`, run it, then `npm run check` and `snapshot` and compare with `reference/`.
+4. Fill `MOVES`, `SCENES`, `OVERLAYS` in `build_hf.py`, run it, then `npm run check` and `snapshot` and compare with the source reel.
 
 ## Gaps vs the source (2026-12-10)
 - Hook title does not animate from centre to top; it pops in at the top.

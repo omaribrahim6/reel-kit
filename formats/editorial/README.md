@@ -2,11 +2,11 @@
 
 Seated talking-head tech breakdown with **storyboard-first planning**, depth-layered text and cards tucked **behind the speaker's head**, clean shadowed captions (no box), typing prompt bars, crisp tool badges, GitHub repo cards, magazine-cover typography, animated tone-curve panels, opt-in FFmpeg colour-grade slider reveals, whip-pan and recursive-zoom transitions, and 3x3 reel walls.
 
-Every visual component lives in `tools/fx.py`, so you can also mix any single capability (prompt bar, whip pan, behind-head title, 3x3 wall, slider reveal) into `whiteboard`, `splitcard`, or `cutout`.
+Every visual component lives in `tools/fx.py`. They need the `FX_CSS`, `FX_SVG`, `FX_JS` and `wireFx` wiring in this format's `template.tpl`, which the other formats don't have.
 
-**Copy from `reference/`** (frames from the real reel): `De8SPjEAuV0.cuts.jpg` = every cut with its time, `De8SPjEAuV0.timeline-01..06.jpg` = every 0.5 s. Generate a local contact sheet with `hyperframes snapshot` to verify your layout.
+**The source frames are not in this repo** (they belong to the creator). To compare against the real edit, pull the reel below with steps 1 to 3 of [Adding a new format](../README.md#adding-a-new-format-from-a-reference-reel). Generate a local contact sheet with `hyperframes snapshot` to verify your layout.
 
-Source (local copy in `reference/`, mp4 gitignored, transcript committed):
+Source:
 | Reel | Posted | Length | Likes / comments | Shape |
 |---|---|---|---|---|
 | [Claude Edited This](https://www.instagram.com/reel/De8SPjEAuV0/) `De8SPjEAuV0` | 2026-10-26 | 85 s | **23,558 / 26,341** | Editorial breakdown / workflow showcase |

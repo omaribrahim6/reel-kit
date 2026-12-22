@@ -2,14 +2,14 @@
 
 Card on top, caption in the middle, the presenter's face in a framed window at the bottom. Hard cuts to a full-screen talking head, to a card with no face, and to a comment-keyword CTA.
 
-Sources (local copies in `reference/`, mp4s gitignored, transcripts committed):
+Sources:
 | Reel | Posted | Length | Likes / comments | Variant |
 |---|---|---|---|---|
 | [fastsh](https://www.instagram.com/reel/DgueSXXhlpn/) `DgueSXXhlpn` | 2026-12-09 | 37 s | 141 / 72 | Tool drop |
 | [5 YC repos](https://www.instagram.com/reel/DggdsQVNYwe/) `DggdsQVNYwe` | 2026-12-04 | 51 s | 99 / 26 | List / roundup |
 | [Floor plan → 3D walkthrough](https://www.instagram.com/reel/Dgqow7OT-0k/) `Dgqow7OT-0k` | 2026-12-07 | 42 s | **2,780 / 2,174** | Workflow tutorial with app UI |
 
-Studied 2026-12-10 frame by frame. **Copy from `reference/`** (frames from Nick's real reels): `overview.jpg` = one row per reel, `<id>.cuts.jpg` = every cut with its time, `<id>.timeline-NN.jpg` = every 0.5 s. Run `hyperframes snapshot` on your footage to inspect framing.
+Studied 2026-12-10 frame by frame. **The source frames are not in this repo** (they belong to the creator). To compare against the real edit, pull the reels above with steps 1 to 3 of [Adding a new format](../README.md#adding-a-new-format-from-a-reference-reel). Run `hyperframes snapshot` on your footage to inspect framing.
 
 `NOTES.md` still overrides everything.
 
