@@ -64,5 +64,43 @@ class CheckSilence(MediaTest):
         self.assertEqual(self.run_tool("check_silence", gap).returncode, 1)
 
 
+class Cut(MediaTest):
+    def cut(self, keep, words=WORDS):
+        (self.dir / "words.json").write_text(json.dumps(words), encoding="utf-8")
+        (self.dir / "keep.json").write_text(json.dumps(keep), encoding="utf-8")
+        return self.run_tool("cut", self.take, self.dir / "words.json", self.dir / "keep.json",
+                             self.dir / "cut.mp4")
+
+    def test_ranges_can_be_reordered(self):
+        result = self.cut([[2, 3], [0, 1]])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        words = json.loads((self.dir / "words.cut.json").read_text(encoding="utf-8"))
+        self.assertEqual([w["w"] for w in words], ["w2", "w3", "w0", "w1"])
+        times = [t for w in words for t in (w["s"], w["e"])]
+        self.assertEqual(times, sorted(times))
+        self.assertGreaterEqual(times[0], 0)
+
+    def test_close_ranges_in_order_never_replay_the_last_tail(self):
+        words = [{"i": 0, "w": "a", "s": 0.1, "e": 1.0}, {"i": 1, "w": "b", "s": 1.02, "e": 2.0}]
+        result = self.cut([[0, 0], [1, 1]], words)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("2 shots, 2.0s", result.stdout)
+
+    def test_bad_ranges_are_refused_before_anything_is_written(self):
+        for keep in ([], [[0, 9]], [[-1, 2]], [[2, 1]], [[0]], [[0, "1"]]):
+            with self.subTest(keep=keep):
+                result = self.cut(keep)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("keep.json", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse((self.dir / "cut.mp4").exists())
+
+    def test_words_past_the_end_of_the_take_are_refused(self):
+        result = self.cut([[0, 0]], [{"i": 0, "w": "late", "s": 9.0, "e": 9.5}])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ends before", result.stderr)
+        self.assertFalse((self.dir / "words.cut.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
