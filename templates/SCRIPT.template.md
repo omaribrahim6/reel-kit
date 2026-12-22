@@ -1,7 +1,7 @@
 # {{TITLE}}
 
 **Mood:** hype  
-**Look:** whiteboard diagrams + dark cards + person overlays over talking head (see `STYLE_GUIDE.md` & `NOTES.md`)  
+**Format:** {{FORMAT}} (see `formats/{{FORMAT}}/README.md` & `NOTES.md`)  
 **Sponsor / contest rules:** none
 
 ## IG Caption (default: tags & hashtags only — don't repeat the video)
@@ -34,11 +34,11 @@
 ## Storyboard (write & approve BEFORE touching footage — or before filming)
 | # | Beat / Word anchor | Spoken line | On screen | Tool / Component |
 |---|---|---|---|---|
-| 1 | 0–5 s (Hook) | [Hook line] | [Hero visual / behind-head title / card] | `whiteboard` / `fx.behind_head_text` |
-| 2 | Step 1 | [Step 1 line] | [Diagram / repo card / prompt bar] | `fx.github_repo_card` / `wb` |
-| 3 | Step 2 | [Step 2 line] | [Real screenshot / tool badge / walkthrough] | `fx.tool_badge` / `dark` |
-| 4 | Step 3 | [Step 3 line] | [Proof / 3x3 wall / counter] | `fx.wall_of_reels` / `stamp` |
-| 5 | Close | [Sign-off / CTA] | [Person overlay / CTA] | `card` / `fx.behind_head_text` |
+| 1 | 0–5 s (Hook) | [Hook line] | [Hero visual] | [Component from the format README] |
+| 2 | Step 1 | [Step 1 line] | [Diagram / repo card] | [...] |
+| 3 | Step 2 | [Step 2 line] | [Real screenshot / walkthrough] | [...] |
+| 4 | Step 3 | [Step 3 line] | [Proof / counter] | [...] |
+| 5 | Close | [Sign-off / CTA] | [Person / CTA] | [...] |
 
 ---
 
@@ -50,11 +50,11 @@
 
 ### Step 1 (6–30 s)
 *Top label: `<b>1</b> ...`*
-*Whiteboard diagram (`wb`) building step by step on words.*
+*Diagram building step by step on words.*
 
 ### Step 2 (30–55 s)
 *Top label: `<b>2</b> ...`*
-*Dark card (`dark`) / GitHub (`ghbg`) / real screenshots + person card overlay.*
+*Real screenshots, repo page or card.*
 
 ### Step 3 (55–80 s)
 *Top label: `<b>3</b> ...`*
