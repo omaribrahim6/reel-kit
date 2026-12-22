@@ -23,7 +23,7 @@ import sys
 def load_urls(cli_urls, from_file):
     urls = list(cli_urls or [])
     if from_file:
-        for line in pathlib.Path(from_file).read_text(encoding="utf-8").splitlines():
+        for line in pathlib.Path(from_file).read_text(encoding="utf-8-sig").splitlines():
             s = line.strip()
             if s and not s.startswith("#"):
                 urls.append(s)
@@ -81,7 +81,7 @@ def download_one(url, out_dir, stem, write_info=False):
         ]
         if write_info:
             cmd.append("--write-info-json")
-        cmd.append(url)
+        cmd += ["--", url]
         subprocess.run(cmd, check=True)
         matches = [p for p in sorted(out_dir.glob(f"{stem}.*")) if p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov"}]
         if not matches:
@@ -133,36 +133,38 @@ def main():
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     manifest = []
-    for idx, url in enumerate(urls, start=1):
-        stem = slug_from_url(url, idx)
-        print(f"[{idx}/{len(urls)}] Downloading {stem} ({url})...")
-        raw_path, info = download_one(url, raw_dir, stem, write_info=args.info)
+    try:
+        for idx, url in enumerate(urls, start=1):
+            stem = slug_from_url(url, idx)
+            print(f"[{idx}/{len(urls)}] Downloading {stem} ({url})...")
+            raw_path, info = download_one(url, raw_dir, stem, write_info=args.info)
 
-        entry = {
-            "id": stem,
-            "url": url,
-            "uploader": (info or {}).get("uploader") or (info or {}).get("channel"),
-            "file": raw_path.name,
-        }
+            entry = {
+                "id": stem,
+                "url": url,
+                "uploader": (info or {}).get("uploader") or (info or {}).get("channel"),
+                "file": raw_path.name,
+            }
+            if args.wall_grid:
+                tile_path = out_dir / f"tile-{idx:02d}-{stem}.webm"
+                make_wall_tile(
+                    raw_path, tile_path,
+                    width=args.tile_width, height=args.tile_height,
+                    max_duration=args.max_duration,
+                )
+                entry["tile"] = tile_path.name
+                print(f"  -> tile: {tile_path}")
+            else:
+                print(f"  -> saved: {raw_path}")
+            manifest.append(entry)
+    finally:
         if args.wall_grid:
-            tile_path = out_dir / f"tile-{idx:02d}-{stem}.webm"
-            make_wall_tile(
-                raw_path, tile_path,
-                width=args.tile_width, height=args.tile_height,
-                max_duration=args.max_duration,
-            )
-            entry["tile"] = tile_path.name
-            print(f"  -> tile: {tile_path}")
-        else:
-            print(f"  -> saved: {raw_path}")
-        manifest.append(entry)
-
-    if args.wall_grid:
-        if not args.keep_raw and raw_dir.exists():
-            shutil.rmtree(raw_dir)
-        manifest_path = out_dir / "manifest.json"
-        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        print(f"Wrote {len(manifest)} tiles + manifest -> {manifest_path}")
+            if not args.keep_raw:
+                shutil.rmtree(raw_dir, ignore_errors=True)
+            if manifest:
+                manifest_path = out_dir / "manifest.json"
+                manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+                print(f"Wrote {len(manifest)} tiles + manifest -> {manifest_path}")
 
 
 if __name__ == "__main__":
