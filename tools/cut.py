@@ -28,8 +28,8 @@ args = ap.parse_args()
 
 words = json.loads(pathlib.Path(args.words).read_text(encoding="utf-8"))
 keep = json.loads(pathlib.Path(args.keep).read_text(encoding="utf-8"))
-if not keep:
-    sys.exit("keep.json has no ranges to keep")
+if not isinstance(keep, list) or not keep:
+    sys.exit("keep.json must list at least one [first, last] range to keep")
 for r in keep:
     if not (isinstance(r, list) and len(r) == 2 and all(type(i) is int for i in r) and 0 <= r[0] <= r[1] < len(words)):
         sys.exit(f"keep.json: {r} is not a [first, last] range of word indexes from 0 to {len(words) - 1}")
@@ -70,11 +70,12 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", args.video, "-filter_comple
 # Re-time kept words onto the cut timeline.
 cut_words, offset = [], 0.0
 for k, sh in enumerate(shots):
+    d = sh["e"] - sh["s"]
     for w in words[sh["a"]: sh["b"] + 1]:
         cut_words.append({"i": len(cut_words), "src": w["i"], "w": w["w"], "shot": k,
-                          "s": round(offset + max(0.0, w["s"] - sh["s"]), 3),
-                          "e": round(offset + max(0.0, w["e"] - sh["s"]), 3)})
-    offset += sh["e"] - sh["s"]
+                          "s": round(offset + min(d, max(0.0, w["s"] - sh["s"])), 3),
+                          "e": round(offset + min(d, max(0.0, w["e"] - sh["s"])), 3)})
+    offset += d
 cw = out.with_name("words.cut.json")
 cw.write_text(json.dumps(cut_words, indent=0), encoding="utf-8")
 print(f"{len(shots)} shots, {offset:.1f}s -> {out}; words -> {cw}")

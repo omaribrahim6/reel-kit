@@ -87,13 +87,19 @@ class Cut(MediaTest):
         self.assertIn("2 shots, 2.0s", result.stdout)
 
     def test_bad_ranges_are_refused_before_anything_is_written(self):
-        for keep in ([], [[0, 9]], [[-1, 2]], [[2, 1]], [[0]], [[0, "1"]]):
+        for keep in ([], 5, {"a": 1}, [[0, 9]], [[-1, 2]], [[2, 1]], [[0]], [[0, "1"]]):
             with self.subTest(keep=keep):
                 result = self.cut(keep)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("keep.json", result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
                 self.assertFalse((self.dir / "cut.mp4").exists())
+
+    def test_a_last_word_that_runs_past_the_take_ends_with_the_cut(self):
+        result = self.cut([[0, 0]], [{"i": 0, "w": "late", "s": 3.0, "e": 4.5}])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        [word] = json.loads((self.dir / "words.cut.json").read_text(encoding="utf-8"))
+        self.assertLessEqual(word["e"], 1.05)
 
     def test_words_past_the_end_of_the_take_are_refused(self):
         result = self.cut([[0, 0]], [{"i": 0, "w": "late", "s": 9.0, "e": 9.5}])
