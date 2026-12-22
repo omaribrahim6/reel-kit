@@ -2,9 +2,9 @@
 
 Supports:
 1. Voice + music (with optional beat-drop alignment):
-   .venv/Scripts/python tools/mix.py out/render.mp4 music/hype/track.mp3 out/final.mp4 --drop 32.4 --land 5.1
+   .venv/Scripts/python tools/mix.py videos/<slug>/out/render.mp4 music/hype/track.mp3 videos/<slug>/out/final.mp4 --drop 32.4 --land 5.1
 2. Voice-only (when adding Instagram/TikTok in-app audio later):
-   .venv/Scripts/python tools/mix.py out/render.mp4 --voice-only out/final.mp4
+   .venv/Scripts/python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4
 """
 import argparse
 import pathlib
@@ -13,7 +13,7 @@ import subprocess
 
 def main():
     ap = argparse.ArgumentParser(description="Normalize voice and optionally mix background music.")
-    ap.add_argument("video", help="Input rendered MP4 (e.g. out/render.mp4)")
+    ap.add_argument("video", help="Input rendered MP4 (e.g. videos/<slug>/out/render.mp4)")
     ap.add_argument("music_or_out", help="Music track path, OR output path when --voice-only is set")
     ap.add_argument("out", nargs="?", default=None, help="Output MP4 path (when music track is given)")
     ap.add_argument("--voice-only", action="store_true", help="Normalize voice to -14 LUFS without adding music")

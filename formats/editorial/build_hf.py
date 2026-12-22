@@ -29,8 +29,7 @@ ASSETS = HF / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
 cut_mp4 = WORK / "cut.mp4"
-if not (ASSETS / "cut.mp4").exists():
-    shutil.copy2(cut_mp4, ASSETS / "cut.mp4")
+shutil.copy2(cut_mp4, ASSETS / "cut.mp4")
 
 DUR = probe_duration(cut_mp4)
 WORDS = load_cut_words(WORK / "words.cut.json", extra_fixes={})

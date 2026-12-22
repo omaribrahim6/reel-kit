@@ -35,7 +35,7 @@
       .tile b { font-size: 34px; font-weight: 800; line-height: 1.1; }
       .tile i { font-style: normal; font-size: 22px; background: rgba(255,255,255,.25); border-radius: 30px; padding: 8px 16px; width: fit-content; }
       .stamp { font-size: 110px; font-weight: 900; color: #fff; background: #D02A2A; padding: 10px 40px; border: 8px solid #fff; border-radius: 10px; }
-      .wb .stamp { background: #fff; font-family: "Virgil"; }
+      .wb .stamp { background: #fff; color: #D02A2A; border-color: #D02A2A; font-family: "Virgil"; }
       .box { height: 220px; border: 7px solid #222; border-radius: 22px; font-size: 84px; display: flex; align-items: center; justify-content: center; background: #fff; }
       .chip { border: 6px solid; border-radius: 60px; padding: 18px 40px; font-size: 60px; background: #fff; white-space: nowrap; }
       .row { left: 90px; right: 60px; font-size: 64px; line-height: 1.2; }
