@@ -4,7 +4,7 @@ Follows NOTES.md hard rule: never hflip/unmirror and never tonemap/grade lightin
 Scales to 1440x2560 @ 30fps so 1.14x punch-ins stay sharper than 1080p.
 
 Usage:
-  .venv/Scripts/python tools/concat_takes.py videos/002-slug/raw videos/002-slug/work/take.mp4
+  .venv/Scripts/python tools/concat_takes.py videos/002-slug/raw -o videos/002-slug/work/take.mp4
   .venv/Scripts/python tools/concat_takes.py clip1.MOV clip2.MOV clip3.MOV -o videos/002-slug/work/take.mp4
 """
 import argparse
