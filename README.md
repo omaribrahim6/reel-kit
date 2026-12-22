@@ -35,7 +35,7 @@ Choose a layout **before you film**. The illustrations above show where the pres
 
 [Copy the setup prompt](https://omaribrahim.me/content/reel-kit) to have your coding agent walk through the install, or run the commands below.
 
-You'll need Git, **Python 3.10–3.13** for [WhisperX](https://pypi.org/project/whisperx/), **Node.js 22.19+** with npm and npx for [HyperFrames 0.10.15](https://registry.npmjs.org/hyperframes/0.10.15), and **FFmpeg** with **ffprobe** on your PATH. The [eight fonts](templates/hf/assets/fonts/) are included.
+You'll need Git, **Python 3.10–3.13** for [WhisperX](https://pypi.org/project/whisperx/), **Node.js 22.19+** with npm and npx for [HyperFrames 0.10.15](https://registry.npmjs.org/hyperframes/0.10.15), and **FFmpeg** with **ffprobe** on your PATH. The [eight fonts](templates/hf/assets/fonts/) are included under the [SIL Open Font License](templates/hf/assets/fonts/OFL.txt).
 
 ```sh
 git clone https://github.com/omaribrahim6/reel-kit.git
