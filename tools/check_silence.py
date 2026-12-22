@@ -1,6 +1,7 @@
 """Audit any cut or rendered video for dead air using ffmpeg silencedetect.
 
 Run after tools/cut.py AND after final render so no >0.4s dead pauses slip through.
+Exits 1 on dead air, 2 when ffmpeg could not read the audio.
 
 Usage:
   .venv/Scripts/python tools/check_silence.py videos/002-slug/work/cut.mp4
@@ -36,6 +37,10 @@ def main():
         ["ffmpeg", "-i", args.video, "-af", f"silencedetect=noise={args.noise}:d={args.min_dur}", "-vn", "-f", "null", "-"],
         capture_output=True, text=True, check=False,
     )
+    if proc.returncode != 0:
+        reason = "\n".join(proc.stderr.strip().splitlines()[-3:])
+        print(f"Could not check the audio of {args.video}:\n{reason}", file=sys.stderr)
+        sys.exit(2)
 
     silences = []
     cur_start = None
