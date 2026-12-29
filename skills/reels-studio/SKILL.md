@@ -29,18 +29,21 @@ Verify dependencies with:
    - Never flip/unmirror or auto-colour-grade raw footage.
 3. **Transcribe, Auto-Cut & Silence Audit (`Stage 3`):**
    - `python tools/transcribe.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json`
+   - `python tools/check_gaps.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json --fix videos/<slug>/work/words.json`, then transcribe flagged windows on their own.
    - `python tools/auto_keep.py videos/<slug>/work/words.json videos/<slug>/work/keep.json --max-gap 0.30`
    - Review `work/words.script.txt` against `SCRIPT.md`, drop retakes/stutters, never merge across pauses > `0.30s`.
    - `python tools/cut.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json videos/<slug>/work/keep.json videos/<slug>/work/cut.mp4`
+   - Mandatory gate: `python tools/check_stutters.py videos/<slug>/work/cut.mp4 videos/<slug>/work/words.cut.json`. Check each flag in the audio, fix real ones and cut again, pass false alarms with `--reviewed <times>`.
    - Mandatory gate: `python tools/check_silence.py videos/<slug>/work/cut.mp4 --words videos/<slug>/work/words.cut.json`
 4. **HyperFrames Composition & Visual Inspection (`Stage 4`):**
    - Read `formats/<format>/README.md` before editing `videos/<slug>/build_hf.py`.
    - Anchor scenes and `data-at` pops to exact word timestamps in `work/words.cut.json`.
    - Visual change every 2-3s, close micro-gaps `< 0.60s`, keep stamps/overlays clear of captions.
-   - Generate `hf/index.html`, run `npm run check`, take snapshots with `npx --yes hyperframes@0.10.15 snapshot --at 2,8,16,25,35 --out ../work/snaps`, inspect the PNGs for layout/typo bugs, then run `npm run render`.
-5. **Audio Mix & Final Gate (`Stage 5`):**
-   - `python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4` (or pass a music track + `--drop` / `--land`).
-   - Run `tools/check_silence.py` on `out/final.mp4` before delivering.
+   - `python tools/finish.py <slug> --preview` checks the cut, builds the page and saves snapshots to `work/snaps`. Inspect the PNGs for layout/typo bugs.
+5. **Render, Mix & Final Gate (`Stage 5`):**
+   - `python tools/finish.py <slug>` renders, mixes to -14 LUFS and checks `out/final.mp4`, stopping at the first failure. Add `--reviewed <times>` or `--music <track>` as needed.
+   - To redo only the mix: `python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4` (or pass a music track + `--drop` / `--land`).
+   - After a manual mix, run `tools/check_silence.py` on `out/final.mp4` before delivering.
 
 ## 3. Turn a reel link into a new format
 

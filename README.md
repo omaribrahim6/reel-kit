@@ -107,9 +107,11 @@ The default [transcriber](tools/transcribe.py) uses English speech and runs on C
 | --- | --- |
 | 1. [Storyboard](templates/SCRIPT.template.md) | Separate the teleprompter copy from the shot list and visual cues. |
 | 2. [Join takes](tools/concat_takes.py) | Combine clips into `work/take.mp4`, preserving the original footage. |
-| 3. [Cut](tools/auto_keep.py) | WhisperX timestamps each word. Split at pauses longer than 0.30 seconds, review retakes and [cut](tools/cut.py) with alternating 1× and 1.14× punch-ins. |
+| 3. [Cut](tools/auto_keep.py) | WhisperX timestamps each word. Split at pauses longer than 0.30 seconds, review retakes and [cut](tools/cut.py) with alternating 1× and 1.14× punch-ins. [Gap](tools/check_gaps.py) and [stutter](tools/check_stutters.py) checks catch speech the transcript missed or tidied away. |
 | 4. [Compose](formats/README.md) | Time captions and B-roll to `work/words.cut.json`. Check HyperFrames snapshots for overlaps before rendering. |
-| 5. [Mix](tools/mix.py) | Target −14 LUFS for voice, optionally add music and run the [silence check](tools/check_silence.py) on the export. |
+| 5. [Mix](tools/mix.py) | Bring the reel to −14 LUFS, optionally add music and run the [silence check](tools/check_silence.py) on the export. |
+
+Once the cut is ready, [`tools/finish.py <slug> --preview`](tools/finish.py) checks it and takes snapshots. Run it again without `--preview` to render, mix and check the final file.
 
 See the [editing playbook](AGENTS.md) for individual commands. Add your filming and editing preferences to [NOTES.md](NOTES.md) so your agent can reuse them on the next reel.
 
