@@ -33,38 +33,53 @@ Agent playbook for producing short-form vertical tech reels (Instagram Reels / T
 ```
 Hard rule: never flip/unmirror footage and never auto-colour-grade unless explicitly requested.
 
-### Stage 3 - Transcribe, Cut & Silence Audit
+### Stage 3 - Transcribe, Cut & Audit
 1. Transcribe word-level timestamps:
    ```bash
    .venv/bin/python tools/transcribe.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json
    ```
-2. Split pauses > `0.30s`:
+2. Find speech the transcript missed and snap squeezed word edges:
+   ```bash
+   .venv/bin/python tools/check_gaps.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json --fix videos/<slug>/work/words.json
+   ```
+   Transcribe every flagged window on its own and correct `words.json` before cutting.
+3. Split pauses > `0.30s`:
    ```bash
    .venv/bin/python tools/auto_keep.py videos/<slug>/work/words.json videos/<slug>/work/keep.json --max-gap 0.30
    ```
-3. Review `work/words.script.txt` next to `SCRIPT.md`, drop retakes/stutters, and never merge across gaps > `0.30s`.
-4. Cut on word edges with alternating `1.0x` / `1.14x` punch-in:
+4. Review `work/words.script.txt` next to `SCRIPT.md`, drop retakes/stutters, and never merge across gaps > `0.30s`.
+5. Cut on word edges with alternating `1.0x` / `1.14x` punch-in:
    ```bash
    .venv/bin/python tools/cut.py videos/<slug>/work/take.mp4 videos/<slug>/work/words.json videos/<slug>/work/keep.json videos/<slug>/work/cut.mp4
    ```
-5. Mandatory silence gate:
+6. Mandatory silence gate:
    ```bash
    .venv/bin/python tools/check_silence.py videos/<slug>/work/cut.mp4 --words videos/<slug>/work/words.cut.json
    ```
+7. Mandatory stutter gate (Whisper hides stutters, so a clean transcript proves nothing):
+   ```bash
+   .venv/bin/python tools/check_stutters.py videos/<slug>/work/cut.mp4 videos/<slug>/work/words.cut.json
+   ```
+   Read every "heard" line against its "words" line and check each flagged moment in the audio. Fix real ones in `words.json` / `keep.json` and cut again. Pass false alarms by time with `--reviewed 14.85,22.33`, and tell the creator which ones you passed.
 
 ### Stage 4 - Captions & B-Roll in HyperFrames
 1. Read `formats/<format>/README.md` before editing `videos/<slug>/build_hf.py`.
 2. Anchor every scene, pop-in (`data-at`), and label to exact word timestamps from `work/words.cut.json`.
 3. Aim for a visual change every 2-3 seconds, close micro-gaps `< 0.60s` to prevent split-second face flashes, and keep overlays above captions (`y < 1220px`).
-4. Build HTML, run `npm run check`, and visually inspect snapshots BEFORE full render:
+4. Check the cut, build the page and take snapshots, then inspect `work/snaps` BEFORE rendering:
    ```bash
-   .venv/bin/python videos/<slug>/build_hf.py
-   cd videos/<slug>/hf && npm run check
-   npx --yes hyperframes@0.10.15 snapshot --at 2,8,16,25,35,45 --out ../work/snaps
-   npm run render
+   .venv/bin/python tools/finish.py <slug> --preview
    ```
+   Add the `--reviewed` times from Stage 3 if there are any. For other moments, run `npx --yes hyperframes@0.10.15 snapshot --at 2,8,16 --out ../work/snaps` inside `videos/<slug>/hf`.
 
-### Stage 5 - Loudness Mix & Final Silence Gate
+### Stage 5 - Render, Loudness Mix & Final Silence Gate
+Once the snapshots look right, one command repeats the checks, renders, mixes to -14 LUFS and checks `out/final.mp4`. It stops at the first failure:
+```bash
+.venv/bin/python tools/finish.py <slug>
+.venv/bin/python tools/finish.py <slug> --music music/hype/track.mp3 --drop <drop_sec> --land <land_sec>
+```
+To redo only the mix, call `tools/mix.py` yourself, then run `tools/check_silence.py` on `out/final.mp4`.
+
 Voice-only (recommended when adding in-app Instagram/TikTok audio):
 ```bash
 .venv/bin/python tools/mix.py videos/<slug>/out/render.mp4 --voice-only videos/<slug>/out/final.mp4
